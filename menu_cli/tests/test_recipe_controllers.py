@@ -56,3 +56,10 @@ class TestRecipeCommands(TestCase):
         recipe_data_file.seek(0)
         resulting_data = json.load(recipe_data_file)
         self.assertEqual(resulting_data, expected_data)
+
+    def test_delete_missing_recipe_preserves_data(self):
+        original_data = json.dumps([self.carnitas_recipe_data])
+        recipe_data_file = StringIO(original_data)
+
+        self.assertFalse(delete_recipe("missing", recipe_data_file))
+        self.assertEqual(recipe_data_file.getvalue(), original_data)

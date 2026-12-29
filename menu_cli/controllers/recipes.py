@@ -38,11 +38,11 @@ def add_recipe(recipe_data_file: TextIO, recipe: Recipe) -> None:
 def delete_recipe(slug: str, recipe_data_file: TextIO) -> None:
     recipe_data_file.seek(0)
     recipe_data = json.load(recipe_data_file)
-    recipe_data_file.seek(0)
-    recipe_data_file.truncate(0)
     for i, recipe in enumerate(recipe_data):
         if recipe["slug"] == slug:
             del recipe_data[i]
+            recipe_data_file.seek(0)
+            recipe_data_file.truncate(0)
             json.dump(recipe_data, recipe_data_file, ensure_ascii=False, indent=2)
             return True
     return False

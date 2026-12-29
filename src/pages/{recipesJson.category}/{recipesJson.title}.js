@@ -2,6 +2,7 @@ import * as React from 'react'
 import { graphql } from 'gatsby'
 
 import Layout from '../../components/layout'
+import NotFoundPage from '../404'
 
 const isPdf = (image_url) => {
   try {
@@ -16,6 +17,8 @@ const isPdf = (image_url) => {
 }
 
 const Recipe = ({ data: { recipesJson } }) => {
+  if (!recipesJson) return <NotFoundPage />
+
   const { title, image_urls } = recipesJson
   return (
     <Layout>
