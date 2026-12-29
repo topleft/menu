@@ -5,7 +5,7 @@
  * Replaces gatsby-plugin-s3 to eliminate security vulnerabilities
  */
 
-const { S3Client, PutObjectCommand, HeadObjectCommand, DeleteObjectCommand, ListObjectsV2Command } = require('@aws-sdk/client-s3');
+const { S3Client, PutObjectCommand, CopyObjectCommand, DeleteObjectCommand, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { CloudFrontClient, CreateInvalidationCommand } = require('@aws-sdk/client-cloudfront');
 const fs = require('fs').promises;
 const path = require('path');
@@ -25,10 +25,15 @@ class S3Deployer {
     
     const files = await this.getFilesRecursively(localDir);
     const existingObjects = await this.listS3Objects();
+    const localKeys = files.map(f => path.relative(localDir, f).replace(/\\/g, '/'));
+    if (localKeys.some(key => key.startsWith('deleted/'))) {
+      throw new Error('The deleted/ prefix is reserved for archived objects.');
+    }
     
     let uploaded = 0;
     let skipped = 0;
     let failed = 0;
+    let archived = 0;
 
     for (const file of files) {
       try {
@@ -49,19 +54,33 @@ class S3Deployer {
       }
     }
 
-    // Clean up old files
-    const localKeys = files.map(f => path.relative(localDir, f).replace(/\\/g, '/'));
-    const toDelete = existingObjects.filter(obj => !localKeys.includes(obj.Key));
+    const existingKeys = new Set(existingObjects.map(obj => obj.Key));
+    const toArchive = existingObjects.filter(obj => !obj.Key.startsWith('deleted/') && !localKeys.includes(obj.Key));
     
-    for (const obj of toDelete) {
+    for (const obj of toArchive) {
       try {
+        let archiveKey = `deleted/${obj.Key}`;
+        while (existingKeys.has(archiveKey) || localKeys.includes(archiveKey)) {
+          archiveKey = `deleted/${obj.Key}.${crypto.randomUUID()}`;
+        }
+        const copySource = [this.bucketName, ...obj.Key.split('/')]
+          .map(part => encodeURIComponent(part).replace(/[!'()*]/g, char => `%${char.charCodeAt(0).toString(16).toUpperCase()}`))
+          .join('/');
+        await this.s3Client.send(new CopyObjectCommand({
+          Bucket: this.bucketName,
+          CopySource: copySource,
+          Key: archiveKey,
+        }));
+        existingKeys.add(archiveKey);
         await this.s3Client.send(new DeleteObjectCommand({
           Bucket: this.bucketName,
           Key: obj.Key,
         }));
-        console.log(`🗑️  Deleted: ${obj.Key}`);
+        archived++;
+        console.log(`📦 Archived: ${obj.Key} -> ${archiveKey}`);
       } catch (error) {
-        console.error(`❌ Failed to delete ${obj.Key}:`, error.message);
+        failed++;
+        console.error(`❌ Failed to archive ${obj.Key}:`, error.message);
       }
     }
 
@@ -69,11 +88,15 @@ class S3Deployer {
     console.log(`   Uploaded: ${uploaded} files`);
     console.log(`   Skipped: ${skipped} files`);
     console.log(`   Failed: ${failed} files`);
-    console.log(`   Deleted: ${toDelete.length} old files`);
+    console.log(`   Archived: ${archived} old files`);
 
     // Invalidate CloudFront if configured
-    if (this.cloudFrontClient && this.distributionId && uploaded > 0) {
+    if (this.cloudFrontClient && this.distributionId && (uploaded > 0 || archived > 0)) {
       await this.invalidateCloudFront();
+    }
+
+    if (failed > 0) {
+      throw new Error(`Deployment failed for ${failed} file(s).`);
     }
 
     console.log(`\n✨ Deployment complete!`);
