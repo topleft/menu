@@ -1365,14 +1365,6 @@
     ]
   },
   {
-    "category": "asian",
-    "title": "Furikake",
-    "slug": "furikake",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/furikake_1.jpeg"
-    ]
-  },
-  {
     "category": "salad",
     "title": "salad + grilled halloumi",
     "slug": "salad-grilled-halloumi",
@@ -1402,23 +1394,6 @@
     "slug": "harissa-roasted-chicken",
     "image_urls": [
       "https://db1kxxvrlszby.cloudfront.net/harissa-roasted-chicken_1.png"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "sushi lewk!",
-    "slug": "sushi-lewk",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/sushi-lewk_1.png",
-      "https://db1kxxvrlszby.cloudfront.net/sushi-lewk_2.png"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "japanese green beans",
-    "slug": "japanese-green-beans",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/japanese-green-beans_1.png"
     ]
   },
   {
@@ -1475,14 +1450,6 @@
     "slug": "sour-duck-tomato-peach-salad",
     "image_urls": [
       "https://db1kxxvrlszby.cloudfront.net/sour-duck-tomato-peach-salad_1.png"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "Soy-Braised Kabocha Squash",
-    "slug": "soy-braised-kabocha-squash",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/soy-braised-kabocha-squash_1.pdf"
     ]
   },
   {
@@ -1677,31 +1644,6 @@
     ]
   },
   {
-    "category": "asian",
-    "title": "Steak Lettuce Cups",
-    "slug": "steak-lettuce-cups",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/steak-lettuce-cups_1.jpeg"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "Burdock And Carrot Pickle",
-    "slug": "burdock-and-carrot-pickle",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/burdock-and-carrot-pickle_1.PNG"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "Thai Cucumber Salad",
-    "slug": "thai-cucumber-salad",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/thai-cucumber-salad_1.JPG",
-      "https://db1kxxvrlszby.cloudfront.net/thai-cucumber-salad_2.jpeg"
-    ]
-  },
-  {
     "category": "bbq",
     "title": "Bbq Lewk",
     "slug": "bbq-lewk",
@@ -1761,14 +1703,6 @@
   },
   {
     "category": "asian",
-    "title": "Burdock And Carrot Pickle",
-    "slug": "burdock-and-carrot-pickle",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/burdock-and-carrot-pickle_1.PNG"
-    ]
-  },
-  {
-    "category": "asian",
     "title": "Thai Cucumber Salad",
     "slug": "thai-cucumber-salad",
     "image_urls": [
@@ -1806,14 +1740,6 @@
     "slug": "scallion-seseme-pancakes",
     "image_urls": [
       "https://db1kxxvrlszby.cloudfront.net/scallion-seseme-pancakes_1.JPG"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "Roast Duck With Sauce",
-    "slug": "roast-duck-with-sauce",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/roast-duck-with-sauce_1.png"
     ]
   },
   {
@@ -2688,54 +2614,11 @@
   },
   {
     "category": "asian",
-    "title": "unagi lewk",
-    "slug": "unagi-lewk",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/unagi-lewk_1.png"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "sardine bowl lewk",
-    "slug": "sardine-bowl-lewk",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/sardine-bowl-lewk_1.png"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "sardine sushi lewk",
-    "slug": "sardine-sushi-lewk",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/sardine-sushi-lewk_1.png"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "roti lewk",
-    "slug": "roti-lewk",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/roti-lewk_1.png",
-      "https://db1kxxvrlszby.cloudfront.net/roti-lewk_2.png",
-      "https://db1kxxvrlszby.cloudfront.net/roti-lewk_3.png",
-      "https://db1kxxvrlszby.cloudfront.net/roti-lewk_4.png"
-    ]
-  },
-  {
-    "category": "asian",
     "title": "miso black cod",
     "slug": "miso-black-cod",
     "image_urls": [
       "https://db1kxxvrlszby.cloudfront.net/miso-black-cod_1.png",
       "https://db1kxxvrlszby.cloudfront.net/miso-black-cod_2.png"
-    ]
-  },
-  {
-    "category": "asian",
-    "title": "asian chop",
-    "slug": "asian-chop",
-    "image_urls": [
-      "https://db1kxxvrlszby.cloudfront.net/asian-chop_1.png"
     ]
   },
   {
